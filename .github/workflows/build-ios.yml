@@ -1,29 +1,45 @@
-
-name: Build IPA
+name: Build iOS App
 
 on:
   push:
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
-      - name: Giai nen du an
-        run: unzip -q PhuCuongSurvival.zip -d src
-      - name: Build IPA
-        run: bash src/PhuCuongSurvival/scripts/build_ipa.sh
-      - name: Tai IPA len
-        uses: actions/upload-artifact@v6
-        with:
-          name: PhuCuongSurvival-ipa
-          path: src/PhuCuongSurvival/dist/*.ipa
-          if-no-files-found: error
-      - name: Luu log khi loi
-        if: failure()
-        uses: actions/upload-artifact@v6
-        with:
-          name: log-loi
-          path: src/PhuCuongSurvival/build/xcodebuild.log
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Install XcodeGen
+      run: brew install xcodegen
+
+    - name: Generate Xcode Project
+      run: xcodegen generate
+
+    - name: Build App (Unsigned)
+      run: |
+        xcodebuild -project AimbotTool.xcodeproj \
+                   -scheme AimbotTool \
+                   -sdk iphoneos \
+                   -configuration Release \
+                   -derivedDataPath BuildData \
+                   CODE_SIGN_IDENTITY="" \
+                   CODE_SIGNING_ALLOWED=NO \
+                   build
+
+    - name: Package IPA
+      run: |
+        mkdir Payload
+        cp -R BuildData/Build/Products/Release-iphoneos/AimbotTool.app Payload/
+        zip -r AimbotTool.ipa Payload
+        rm -rf Payload
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: AimbotTool-IPA
+        path: AimbotTool.ipa
+        if-no-files-found: error
