@@ -1,0 +1,10 @@
+TARGET := iphone:clang:latest:13.0
+ARCHS := arm64 arm64e
+
+include $(THEOS)/makefiles/common.mk
+
+TWEAK_NAME := MenuPhuCuongFF
+MenuPhuCuongFF_FILES := Tweak.mm
+MenuPhuCuongFF_FRAMEWORKS = UIKit Foundation Security QuartzCore CoreGraphics
+
+include $(THEOS_MAKE_PATH)/tweak.mk
