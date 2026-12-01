@@ -1,0 +1,29 @@
+
+name: Build IPA
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Giai nen du an
+        run: unzip -q PhuCuongSurvival.zip -d src
+      - name: Build IPA
+        run: bash src/PhuCuongSurvival/scripts/build_ipa.sh
+      - name: Tai IPA len
+        uses: actions/upload-artifact@v6
+        with:
+          name: PhuCuongSurvival-ipa
+          path: src/PhuCuongSurvival/dist/*.ipa
+          if-no-files-found: error
+      - name: Luu log khi loi
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: log-loi
+          path: src/PhuCuongSurvival/build/xcodebuild.log
