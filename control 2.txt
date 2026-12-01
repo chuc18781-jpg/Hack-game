@@ -1,0 +1,8 @@
+Package: com.phucuong.menu
+Name: MenuPhuCuongFF
+Depends: mobilesubstrate
+Version: 1.0.0
+Architecture: iphoneos-arm
+Maintainer: Phu Cuong
+Author: Phu Cuong
+Section: Tweaks
