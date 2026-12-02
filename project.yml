@@ -1,0 +1,18 @@
+name: FFModMenu
+options:
+  bundleIdPrefix: com.phucuong
+  deploymentTarget:
+    ios: "15.0"
+settings:
+  CODE_SIGNING_ALLOWED: NO
+  CODE_SIGNING_REQUIRED: NO
+  CODE_SIGN_IDENTITY: ""
+targets:
+  FFModMenu:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.phucuong.ffmodmenu
+      INFOPLIST_FILE: Sources/Info.plist
+    dependencies: []
